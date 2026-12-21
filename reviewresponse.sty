@@ -1,0 +1,180 @@
+\ProvidesPackage{reviewresponse}[2026/12/21 Journal Response Letter]
+% Author: Karl-Ludwig Besser
+% Email: k.besser@tu-bs.de
+
+% Updated by Liwenhan Xie (xieliwenhan@yahoo.com)
+% Summary of changes: section font configuration and the abbreviations
+%
+% Based on NeuroDong/Latex_for_review_comments (ReplyTeX).
+% Modified by dyyuCS, 2026-12-21. Revised the layout, paired comment and
+% response numbers, added linked replies, and retained earlier command names.
+% Distributed under the GNU GPL v3. See LICENSE.
+\RequirePackage{kvoptions}
+\RequirePackage[breakable,skins]{tcolorbox}
+\RequirePackage{xcolor}
+\RequirePackage{changepage}
+\RequirePackage{hyperref}
+
+%%% Package Options %%%
+\DeclareStringOption{editor}
+\DeclareStringOption{journal}
+\DeclareStringOption{manuscript}
+\ProcessKeyvalOptions*
+%%%
+
+%%% Variables
+\let\editorname\reviewresponse@editor
+\let\journal\reviewresponse@journal
+\let\manuscript\reviewresponse@manuscript
+\newcommand*{\thetitle}{\@title}
+\newcommand*{\theauthor}{\@author}
+\newcommand*{\thedate}{\@date}
+
+%%% Colors
+\definecolor{colorcommentbg}{HTML}{EDEDED}
+\colorlet{colorchangebg}{white}
+\definecolor{colorchangetext}{HTML}{000000}
+\colorlet{colorchangeframe}{black}
+%%%
+
+
+%%% General Settings
+\setlength{\parindent}{12pt}
+\setlength{\parskip}{.25em}
+\setlength{\headheight}{15pt}
+\addtolength{\topmargin}{-3pt}
+\renewcommand{\baselinestretch}{1.0}
+\textheight 235mm
+
+%%%
+
+%%% Counters
+\newcounter{reviewer@counter}
+\setcounter{reviewer@counter}{0}
+\newcounter{reviewcomment@counter}[reviewer@counter]
+\setcounter{reviewcomment@counter}{0}
+% Keep hyperlink destinations distinct when comment numbers restart.
+\def\theHreviewcomment@counter{\arabic{reviewer@counter}.\arabic{reviewcomment@counter}}
+%%%
+
+%%% Commands
+\renewcommand*{\maketitle}{%
+	\begin{titlepage}
+		\begin{center}
+			\vspace*{1cm}
+			\large{Responses to Reviewers' Comments for Manuscript \reviewresponse@manuscript}\\
+
+			\vspace{1cm}
+			\textbf{\LARGE{\@title}}\\
+			\vspace{1cm}
+			\large{Addressed Comments for Publication to}
+
+			\Large{\reviewresponse@journal}
+
+			% If you do not need author information (double-blind review), please delete the following two lines of code
+			\large{by} \\
+			{\large{\@author}}
+		\end{center}
+	\end{titlepage}
+}
+
+\newcommand{\editor}{
+	\clearpage
+	\phantomsection
+	\addcontentsline{toc}{section}{\protect\numberline{}Response to Editor}
+	\section*{\textbf{Response to Editor}}
+}
+
+\newcommand{\AssociateEditor}{
+	\clearpage
+	\section{Response to Associate Editor (R0)}
+}
+
+\newcommand{\reviewer}{
+	\clearpage
+	\refstepcounter{reviewer@counter}%
+	\section{Response to Reviewer \arabic{reviewer@counter} (R\arabic{reviewer@counter})}
+}
+%%%
+
+\definecolor{lightblue}{RGB}{60, 39, 139}
+
+%%% Blocks %%%
+\newcommand*{\reviewcommentid}{\arabic{reviewer@counter}.\arabic{reviewcomment@counter}}
+\newcommand*{\responseref}[1]{\hyperlink{response:R#1}{[R#1]}}
+\newlength{\reviewcommentindent}
+\setlength{\reviewcommentindent}{8pt}
+
+\tcbset{review comment/.style={
+    enhanced jigsaw,
+    breakable,
+    sharp corners,
+    colback=colorcommentbg,
+    coltext=black,
+    boxrule=0pt,
+    opacityframe=0,
+    boxsep=0pt,
+    left=\reviewcommentindent,
+    right=8pt,
+    top=5pt,
+    bottom=5pt,
+    before skip=\medskipamount,
+    after skip=10pt
+}}
+
+\newenvironment{generalcomment}{%
+	\begin{tcolorbox}[review comment]
+	\noindent\textbf{Summary Comment}\par\nobreak\smallskip
+}{\end{tcolorbox}}
+
+\newenvironment{reviewcomment}[1][]{%
+	\refstepcounter{reviewcomment@counter}%
+	\begin{tcolorbox}[review comment,#1]
+	\noindent\textbf{[C\reviewcommentid]}\enspace\ignorespaces
+}{\end{tcolorbox}}
+
+\newenvironment{authorresponse}[1][{Thank you for the comment.}]{%
+	\par\setlength{\parindent}{0pt}%
+	\begin{adjustwidth}{\reviewcommentindent}{0pt}%
+	\noindent\hypertarget{response:R\reviewcommentid}{\textbf{Author Response}}\par\nobreak\smallskip
+	\noindent\textbf{[R\reviewcommentid]}\enspace\color{black}%
+	\IfBlankTF{#1}{\ignorespaces}{#1\par}%
+}{\par\end{adjustwidth}\vspace{1.5em}}
+
+\newenvironment{authorresponse*}[1][{Thank you for the comment.}]{%
+	\par\setlength{\parindent}{0pt}%
+	\begin{adjustwidth}{\reviewcommentindent}{0pt}%
+	\noindent\textbf{Author Response}\par\nobreak\smallskip
+	\color{black}\IfBlankTF{#1}{\ignorespaces}{#1\par}%
+}{\par\end{adjustwidth}\vspace{1.5em}}
+
+% Optional box settings keep text colors consistent across page breaks.
+% Default: black. Use [coltext=red] for wholly new/reworked excerpts.
+\newenvironment{revision}[1][]{
+\begin{tcolorbox}[
+    breakable,
+    enhanced jigsaw,
+    sharp corners,
+    colback=colorchangebg,
+    colframe=colorchangeframe,
+    coltext=colorchangetext,
+    boxrule=0.6pt,
+    #1
+]
+\setlength{\parindent}{2em}
+}
+{\end{tcolorbox}
+}
+
+%%% Compatibility with earlier template files %%%
+\let\revcomment\reviewcomment
+\let\endrevcomment\endreviewcomment
+\let\revresponse\authorresponse
+\let\endrevresponse\endauthorresponse
+\let\changes\revision
+\let\endchanges\endrevision
+\newenvironment{revmeta}[1][{Thank you for the comment.}]{%
+	\begin{authorresponse*}[#1]%
+}{\end{authorresponse*}}
+
+\newcommand{\printpartbibliography}[1]{\begin{refsegment}\nocite{#1}\printbibliography[heading=none,segment=\therefsegment]\end{refsegment}}

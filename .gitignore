@@ -1,0 +1,27 @@
+# Local builds and editor files
+/build/
+/out/
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# LaTeX, latexmk and Biber
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex*
+*.toc
+*.xdv
+*.dvi
+*.pdf
+!/review_response.pdf

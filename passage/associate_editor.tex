@@ -1,0 +1,47 @@
+\AssociateEditor
+
+\begin{generalcomment}
+The reviewers raise related questions about closures and forecast errors.
+Please address that question consistently in the abstract, methods,
+and results.
+\end{generalcomment}
+
+\begin{authorresponse*}[]
+We now use the same 24 open days throughout. The replies to the reviewers
+explain how we selected the dates (\responseref{1.1}) and report the
+updated errors (\responseref{2.1}).
+\end{authorresponse*}
+
+\subsection{Scope of the conclusion}
+\begin{reviewcomment}
+The abstract suggests that the method will improve forecasts across
+the library system. How many branches contributed data? Please state
+what the comparison actually covers.
+\end{reviewcomment}
+
+\begin{authorresponse}[]
+Only the Central Branch supplied records. We have removed the claim
+about other branches and added the test period and number of open days
+to the abstract. The last paragraph of Section~4 now explains why
+branches with different opening hours may show different patterns.
+
+\medskip
+\textbf{Abstract, final two sentences}
+\begin{revision}[coltext=red]
+We tested both forecasts at the Central Branch over four weeks in April.
+Across 24 open days, the mean absolute error was 12 checkouts per day
+for the four-week average and 15 for the previous week's count.
+\end{revision}
+\end{authorresponse}
+
+\subsection{Consistency across sections}
+\begin{reviewcomment}
+The methods mention 28 days, whereas the results table lists 24.
+Please reconcile the two counts.
+\end{reviewcomment}
+
+\begin{authorresponse}[]
+The test period spanned 28 calendar days, including four Sundays when
+the branch was closed. We now label the two counts separately in
+Section~2 and use \enquote{24 open days} in the caption of Table~2.
+\end{authorresponse}

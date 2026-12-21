@@ -1,0 +1,46 @@
+\reviewer
+
+\subsection{Days included in the evaluation}
+\begin{reviewcomment}
+Does a zero in the checkout log mean that the branch was closed?
+Including predictable zeros on Sundays could make both methods look
+more accurate.
+\end{reviewcomment}
+
+\begin{authorresponse}[]
+We used the branch calendar to identify closures. We excluded all four
+Sundays before calculating either error. A zero on an open day would
+remain in the data. We added the following rule to Section~2, paragraph~2.
+
+\begin{revision}
+The test period covered 28 consecutive days.
+\textcolor{red}{We excluded the four scheduled closures and kept all
+24 open days, regardless of the number of checkouts.} Both methods
+were evaluated on these same dates.
+\end{revision}
+\end{authorresponse}
+
+\subsection{Weekly baseline}
+\begin{reviewcomment}
+What does \enquote{last week} mean in Table~2? Is the forecast for a Tuesday
+the count from the previous Tuesday or the average over the previous week?
+\end{reviewcomment}
+
+\begin{authorresponse}[]
+It is the count from the previous Tuesday. We now call this the
+seasonal na\"ive forecast~\cite{hyndman2021} and give both formulas in
+Section~3. The updated table appears in \responseref{2.1}.
+
+\begin{revision}[coltext=red]
+Let \(y_t\) denote the checkout count on calendar day \(t\).
+For each open day, we compare the previous week's count with the
+average for the same weekday over the preceding four weeks:
+\[
+    \hat y_t^{\,\mathrm{weekly}} = y_{t-7},
+    \qquad
+    \hat y_t^{\,\mathrm{average}} = \frac{1}{4}\sum_{k=1}^{4} y_{t-7k}.
+\]
+\end{revision}
+\end{authorresponse}
+
+\printbibliography[heading=subbibliography]
